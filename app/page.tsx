@@ -4,7 +4,6 @@ import { useState } from 'react';
 
 export default function Home() {
   const [loading, setLoading] = useState(false);
-  const [hoveredFeature, setHoveredFeature] = useState<number | null>(null);
 
   const handleCheckout = async () => {
     setLoading(true);
@@ -13,7 +12,7 @@ export default function Home() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          priceId: 'price_aijump_pro',
+          priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_ID || 'price_swiggit_pro',
         }),
       });
 
@@ -30,237 +29,249 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      {/* Gradient Background Effects */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-green-100">
+      {/* Header */}
+      <header className="container mx-auto px-4 py-6">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <span className="text-4xl">🍀</span>
+            <span className="text-2xl font-bold text-emerald-900">Swiggit</span>
+          </div>
+          <a
+            href="https://marketplace.visualstudio.com/items?itemName=purfectlabs.swiggit"
+            className="text-emerald-700 hover:text-emerald-900 font-semibold"
+          >
+            Install Free →
+          </a>
+        </div>
+      </header>
 
       {/* Hero Section */}
-      <div className="relative container mx-auto px-4 py-20">
-        <div className="text-center mb-24">
-          <div className="inline-block mb-6">
-            <span className="text-sm font-semibold tracking-wider text-blue-400 uppercase border border-blue-400/30 px-4 py-2 rounded-full bg-blue-500/10">
-              Military-Grade DevOps Automation
-            </span>
+      <section className="container mx-auto px-4 py-20 text-center">
+        <div className="max-w-4xl mx-auto">
+          <div className="inline-block mb-6 px-4 py-2 bg-emerald-200 text-emerald-900 rounded-full text-sm font-semibold">
+            VS Code Extension
           </div>
-          <h1 className="text-7xl md:text-8xl font-black mb-6 tracking-tight">
-            <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-blue-400 bg-clip-text text-transparent animate-gradient">
-              AiJump
-            </span>
+          <h1 className="text-5xl md:text-7xl font-black text-emerald-900 mb-6">
+            Never Commit with the<br />
+            Wrong Identity Again 🍀
           </h1>
-          <p className="text-2xl md:text-3xl text-gray-300 mb-6 font-light">
-            Infrastructure-as-Code assistant for
-            <span className="text-white font-semibold"> VSCode</span>
+          <p className="text-xl md:text-2xl text-emerald-800 mb-8 leading-relaxed">
+            Multi-organization Git manager for freelancers, contractors,<br />
+            and developers juggling multiple GitHub accounts
           </p>
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">
-            Intelligent automation for Terraform, Docker, and Kubernetes. Stop writing boilerplate—let AI handle your infrastructure.
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href="https://marketplace.visualstudio.com/items?itemName=purfectlabs.swiggit"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all hover:scale-105 shadow-lg"
+            >
+              Install Free Extension
+            </a>
+            <a
+              href="https://github.com/nivanmorgan/swiggit-vscode"
+              className="bg-white hover:bg-emerald-50 text-emerald-900 px-8 py-4 rounded-lg font-bold text-lg transition-all hover:scale-105 border-2 border-emerald-600"
+            >
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Problem Section */}
+      <section className="container mx-auto px-4 py-16">
+        <div className="max-w-3xl mx-auto bg-white rounded-2xl p-8 shadow-xl border-2 border-red-200">
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">The Problem</h2>
+          <p className="text-lg text-gray-700 mb-4">
+            You're a freelancer working with 5 different clients. Each has their own GitHub organization. 
+            You accidentally commit to Client A's repo with Client B's email address. 😱
+          </p>
+          <p className="text-lg text-gray-700">
+            Managing multiple Git identities, SSH keys, and configurations manually is error-prone and frustrating.
           </p>
         </div>
+      </section>
 
-        {/* Pricing Cards */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto mb-32">
-          {/* Free Tier */}
-          <div className="group relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 border border-gray-700 hover:border-gray-600 transition-all duration-300 hover:shadow-2xl hover:shadow-gray-700/50">
-            <div className="mb-8">
-              <h3 className="text-3xl font-bold mb-2">Free</h3>
-              <div className="flex items-baseline gap-2">
-                <span className="text-5xl font-black">$0</span>
-                <span className="text-gray-400 text-lg">/forever</span>
+      {/* Solution Section */}
+      <section className="container mx-auto px-4 py-16">
+        <div className="max-w-3xl mx-auto bg-emerald-600 text-white rounded-2xl p-8 shadow-xl">
+          <h2 className="text-3xl font-bold mb-4">The Solution: Swiggit</h2>
+          <p className="text-lg mb-6">
+            Each project gets its own Git identity automatically. Configure once, never worry again.
+          </p>
+          <div className="space-y-4">
+            <div className="flex items-start gap-3">
+              <span className="text-2xl">✓</span>
+              <div>
+                <p className="font-bold">Per-Project Identities</p>
+                <p className="text-emerald-100">Unique Git user, email, and SSH key for each project</p>
               </div>
             </div>
-            <div className="space-y-4 mb-8">
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg className="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="font-semibold">AiGo</p>
-                  <p className="text-sm text-gray-400">Interactive command help</p>
-                </div>
+            <div className="flex items-start gap-3">
+              <span className="text-2xl">✓</span>
+              <div>
+                <p className="font-bold">Multi-Organization Support</p>
+                <p className="text-emerald-100">Personal, work, client accounts—all managed seamlessly</p>
               </div>
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg className="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="font-semibold">AiLearn</p>
-                  <p className="text-sm text-gray-400">Project structure scanning</p>
-                </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <span className="text-2xl">✓</span>
+              <div>
+                <p className="font-bold">Quick Workflows</p>
+                <p className="text-emerald-100">Stage, commit, and push in one command</p>
               </div>
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg className="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="font-semibold">AiShow & AiWorks</p>
-                  <p className="text-sm text-gray-400">View learned projects</p>
-                </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <span className="text-2xl">✓</span>
+              <div>
+                <p className="font-bold">Status Bar Display</p>
+                <p className="text-emerald-100">Always see your current identity at a glance</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Section */}
+      <section className="container mx-auto px-4 py-20">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl font-bold text-emerald-900 mb-4">Simple, Transparent Pricing</h2>
+          <p className="text-xl text-emerald-800">Start free, upgrade when you need Pro features</p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          {/* Free Tier */}
+          <div className="bg-white rounded-2xl p-8 shadow-lg border-2 border-gray-200">
+            <div className="mb-8">
+              <h3 className="text-3xl font-bold text-gray-900 mb-2">Free</h3>
+              <div className="flex items-baseline gap-2">
+                <span className="text-5xl font-black text-gray-900">$0</span>
+                <span className="text-gray-600">/forever</span>
+              </div>
+            </div>
+            <div className="space-y-3 mb-8">
+              <div className="flex items-start gap-2">
+                <span className="text-emerald-600 mt-1">✓</span>
+                <p className="text-gray-700">All core Git commands</p>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="text-emerald-600 mt-1">✓</span>
+                <p className="text-gray-700">Per-project identity management</p>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="text-emerald-600 mt-1">✓</span>
+                <p className="text-gray-700">Multi-org SSH key support</p>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="text-emerald-600 mt-1">✓</span>
+                <p className="text-gray-700">Status bar display</p>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="text-emerald-600 mt-1">✓</span>
+                <p className="text-gray-700">Quick commit & push</p>
               </div>
             </div>
             <a
-              href="https://marketplace.visualstudio.com/items?itemName=purfectlabs.aijump-extension"
-              className="block w-full text-center bg-gray-800 hover:bg-gray-700 border border-gray-600 px-6 py-4 rounded-xl font-semibold transition-all duration-300 hover:scale-105"
+              href="https://marketplace.visualstudio.com/items?itemName=purfectlabs.swiggit"
+              className="block w-full text-center bg-gray-200 hover:bg-gray-300 text-gray-900 px-6 py-4 rounded-lg font-bold transition-all"
             >
               Install Free
             </a>
           </div>
 
           {/* Pro Tier */}
-          <div className="group relative bg-gradient-to-br from-blue-600 via-blue-700 to-purple-700 rounded-2xl p-8 border-2 border-blue-400 hover:border-blue-300 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/50 hover:scale-[1.02]">
-            <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-yellow-400 to-orange-400 text-black px-6 py-2 rounded-full text-sm font-bold shadow-lg">
-              MOST POPULAR
+          <div className="bg-gradient-to-br from-emerald-600 to-green-700 text-white rounded-2xl p-8 shadow-xl border-2 border-emerald-400 relative">
+            <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-gray-900 px-6 py-2 rounded-full text-sm font-bold">
+              COMING SOON
             </div>
             <div className="mb-8">
               <h3 className="text-3xl font-bold mb-2">Pro</h3>
               <div className="flex items-baseline gap-2">
                 <span className="text-5xl font-black">$7.99</span>
-                <span className="text-blue-100 text-lg">/month</span>
+                <span className="text-emerald-100">/month</span>
               </div>
-              <p className="text-blue-100 text-sm mt-2">7-day free trial • Cancel anytime</p>
+              <p className="text-emerald-100 text-sm mt-2">7-day free trial • Cancel anytime</p>
             </div>
-            <div className="space-y-4 mb-8">
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="font-bold">Everything in Free, plus:</p>
-                </div>
+            <div className="space-y-3 mb-8">
+              <div className="flex items-start gap-2">
+                <span className="text-white mt-1">✓</span>
+                <p className="font-bold">Everything in Free, plus:</p>
               </div>
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="font-semibold">AiBuild</p>
-                  <p className="text-sm text-blue-100">Generate infrastructure scaffolding</p>
-                </div>
+              <div className="flex items-start gap-2">
+                <span className="text-white mt-1">✓</span>
+                <p>Quick org switcher UI</p>
               </div>
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="font-semibold">AiBaseline</p>
-                  <p className="text-sm text-blue-100">Comprehensive state reports</p>
-                </div>
+              <div className="flex items-start gap-2">
+                <span className="text-white mt-1">✓</span>
+                <p>GitHub API integration</p>
               </div>
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="font-semibold">AiPublish</p>
-                  <p className="text-sm text-blue-100">MonoGenesis deployment scripts</p>
-                </div>
+              <div className="flex items-start gap-2">
+                <span className="text-white mt-1">✓</span>
+                <p>Create repos from extension</p>
               </div>
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="font-semibold">AiSanity & AiPossible</p>
-                  <p className="text-sm text-blue-100">Validation & feasibility analysis</p>
-                </div>
+              <div className="flex items-start gap-2">
+                <span className="text-white mt-1">✓</span>
+                <p>Workflow automation</p>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="text-white mt-1">✓</span>
+                <p>Custom commit templates</p>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="text-white mt-1">✓</span>
+                <p>Priority support</p>
               </div>
             </div>
             <button
               onClick={handleCheckout}
-              disabled={loading}
-              className="w-full bg-white text-blue-600 hover:bg-blue-50 px-6 py-4 rounded-xl font-bold transition-all duration-300 hover:scale-105 disabled:opacity-50 disabled:hover:scale-100 shadow-lg"
+              disabled={true}
+              className="w-full bg-white text-emerald-600 px-6 py-4 rounded-lg font-bold opacity-50 cursor-not-allowed"
             >
-              {loading ? 'Processing...' : 'Start 7-Day Free Trial'}
+              Coming Soon
             </button>
           </div>
         </div>
+      </section>
 
-        {/* Features Section */}
-        <div className="max-w-6xl mx-auto mb-32">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">Powerful DevOps Automation</h2>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              Transform your infrastructure workflow with AI-powered commands
-            </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div 
-              className="group bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 border border-gray-700 hover:border-blue-500 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/20"
-              onMouseEnter={() => setHoveredFeature(0)}
-              onMouseLeave={() => setHoveredFeature(null)}
-            >
-              <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                </svg>
-              </div>
-              <h3 className="text-2xl font-bold mb-3">Infrastructure Generation</h3>
-              <p className="text-gray-400 leading-relaxed">
-                Auto-generate production-ready Dockerfile, Terraform configs, and Kubernetes manifests tailored to your stack
-              </p>
-            </div>
+      {/* CTA Section */}
+      <section className="container mx-auto px-4 py-20 text-center">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-4xl font-bold text-emerald-900 mb-6">
+            Ready to simplify your Git workflow?
+          </h2>
+          <p className="text-xl text-emerald-800 mb-8">
+            Join developers who've reclaimed their time with Swiggit
+          </p>
+          <a
+            href="https://marketplace.visualstudio.com/items?itemName=purfectlabs.swiggit"
+            className="inline-block bg-emerald-600 hover:bg-emerald-700 text-white px-12 py-5 rounded-lg font-bold text-xl transition-all hover:scale-105 shadow-xl"
+          >
+            Get Started Free →
+          </a>
+        </div>
+      </section>
 
-            <div 
-              className="group bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 border border-gray-700 hover:border-purple-500 transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/20"
-              onMouseEnter={() => setHoveredFeature(1)}
-              onMouseLeave={() => setHoveredFeature(null)}
-            >
-              <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
-              </div>
-              <h3 className="text-2xl font-bold mb-3">State Reports</h3>
-              <p className="text-gray-400 leading-relaxed">
-                Comprehensive project baselines with git integration, file statistics, and dependency tracking
-              </p>
-            </div>
-
-            <div 
-              className="group bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 border border-gray-700 hover:border-green-500 transition-all duration-300 hover:shadow-2xl hover:shadow-green-500/20"
-              onMouseEnter={() => setHoveredFeature(2)}
-              onMouseLeave={() => setHoveredFeature(null)}
-            >
-              <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                </svg>
-              </div>
-              <h3 className="text-2xl font-bold mb-3">MonoGenesis Deploy</h3>
-              <p className="text-gray-400 leading-relaxed">
-                Package your entire project into a single, executable bash deployment script
-              </p>
-            </div>
+      {/* Footer */}
+      <footer className="container mx-auto px-4 py-12 border-t border-emerald-200">
+        <div className="text-center text-emerald-800">
+          <p className="mb-4">
+            <span className="text-2xl">🍀</span> Made with love by{' '}
+            <a href="https://purfectlabs.com" className="font-semibold hover:text-emerald-900">
+              Purfect Labs
+            </a>
+          </p>
+          <div className="flex gap-6 justify-center text-sm">
+            <a href="https://github.com/nivanmorgan/swiggit-vscode" className="hover:text-emerald-900">
+              GitHub
+            </a>
+            <a href="https://marketplace.visualstudio.com/items?itemName=purfectlabs.swiggit" className="hover:text-emerald-900">
+              Marketplace
+            </a>
+            <a href="mailto:hello@purfectlabs.com" className="hover:text-emerald-900">
+              Contact
+            </a>
           </div>
         </div>
-
-        {/* CTA */}
-        <div className="text-center py-16">
-          <p className="text-gray-400 text-lg mb-2">
-            Trusted by DevOps engineers and full-stack developers
-          </p>
-          <p className="text-sm text-gray-500">
-            Cancel anytime • Secure payment via Stripe
-          </p>
-        </div>
-      </div>
+      </footer>
     </div>
   );
 }

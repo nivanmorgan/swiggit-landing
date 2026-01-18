@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'AiJump - Military-Grade DevOps Assistant for VSCode',
-  description: 'Infrastructure-as-Code automation for Terraform, Docker, and Kubernetes. $7.99/month with 7-day free trial.',
+  title: 'Swiggit - Multi-Organization Git Manager for VS Code',
+  description: 'Never commit with the wrong Git identity again. Per-project identity management for freelancers and contractors. Free VS Code extension.',
 };
 
 export default function RootLayout({
